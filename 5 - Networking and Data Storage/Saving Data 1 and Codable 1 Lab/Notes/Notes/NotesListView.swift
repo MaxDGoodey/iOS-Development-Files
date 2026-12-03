@@ -25,6 +25,11 @@ struct NotesListView: View {
                     viewModel.deleteNotes(at: offsets)
                 }
             }
+            .alert("An error occured", isPresented: $viewModel.isShowingError) {
+                
+            } message: {
+                Text(viewModel.errorMessage)
+            }
             .navigationTitle("Notes")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

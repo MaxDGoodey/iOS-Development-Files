@@ -9,7 +9,12 @@ import SwiftUI
 
 @Observable
 class NotesViewModel {
-    var notes: [Note] = Note.sampleNotes {
+    private let fileURL = URL.documentsDirectory.appending(path: "notes.json")
+    
+    var errorMessage = ""
+    var isShowingError = false
+    
+    var notes: [Note] = [] {
         didSet {
             saveNotes()
         }
@@ -26,34 +31,37 @@ class NotesViewModel {
     
     func saveNotes() {
         do {
-            var encoder = JSONEncoder()
+            let encoder = JSONEncoder()
             encoder.outputFormatting = .prettyPrinted
-            var notesData = try encoder.encode(notes)
-            UserDefaults.standard.set(notesData, forKey: SettingsKey.savedNotes)
+            let notesData = try encoder.encode(notes)
+            try notesData.write(to: fileURL)
             if let printMessage = String(data: notesData, encoding: .utf8) {
                 print(printMessage)
             }
         } catch {
+            errorMessage = "Your notes couldn't be saved"
+            isShowingError = true
             print("Couldn't save notes, \(error)")
         }
     }
     
     func loadNotes() {
-        let noteData = UserDefaults.standard.data(forKey: SettingsKey.savedNotes)
-        
-        guard let noteData else {
-            return
+        guard FileManager.default.fileExists(atPath: fileURL.path()) else {
+               return
         }
-        
         do {
-            var decodedData = try JSONDecoder().decode([Note].self, from: noteData)
+            let noteData = try Data(contentsOf: fileURL)
+            let decodedData = try JSONDecoder().decode([Note].self, from: noteData)
             notes = decodedData
         } catch {
+            errorMessage = "Your notes couldn't be loaded"
+            isShowingError = true
             print("Couldn't load notes, \(error)")
         }
     }
     
     init() {
+        print(fileURL)
         loadNotes()
     }
 }

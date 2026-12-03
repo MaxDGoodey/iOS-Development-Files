@@ -9,5 +9,4 @@ import SwiftUI
 
 struct SettingsKey {
     static var showsBodyPreview = "showsBodyPreview"
-    static var savedNotes = "savedNotes"
 }
