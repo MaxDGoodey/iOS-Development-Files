@@ -8,7 +8,7 @@ import Foundation
 // One person from https://swapi.dev/api/people/1/
 // Every value from SWAPI is a String, even height and mass,
 // because some people have "unknown" in those fields.
-struct Person: Codable, Identifiable {
+struct Person: Codable, Identifiable, Sendable {
     var name: String
     var height: String
     var mass: String
@@ -21,13 +21,13 @@ struct Person: Codable, Identifiable {
     var id: String { url }
 }
 
-struct Planet: Codable {
+struct Planet: Codable, Sendable {
     let name: String
     let climate: String
     let population: String
 }
 
-struct Film: Codable {
+struct Film: Codable, Sendable {
     let title: String
     let episodeId: Int
     let releaseDate: String

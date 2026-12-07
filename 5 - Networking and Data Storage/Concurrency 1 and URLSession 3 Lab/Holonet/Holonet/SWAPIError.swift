@@ -7,14 +7,14 @@
 
 import SwiftUI
 
-enum SwapiError: Error, LocalizedError {
+enum SWAPIError: Error, LocalizedError {
     case badURL
     case badStatusCode(Int)
     
     var errorDescription: String? {
         switch self {
         case .badURL:
-            "That adress is not a valid URL."
+            "That address is not a valid URL."
         case .badStatusCode(let code):
             "The server returned error \(code)"
         }

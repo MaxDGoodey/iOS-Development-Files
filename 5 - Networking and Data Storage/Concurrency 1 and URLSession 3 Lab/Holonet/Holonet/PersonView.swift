@@ -35,6 +35,7 @@ struct PersonView: View {
             .task {
                 await viewModel.loadPerson()
             }
+        Text("Requests: \(viewModel.requestCount)")
         Button("Next Person") {
             Task {
                 await viewModel.loadNextPerson()
