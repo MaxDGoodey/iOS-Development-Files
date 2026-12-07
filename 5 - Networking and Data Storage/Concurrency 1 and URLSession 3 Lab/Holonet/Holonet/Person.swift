@@ -21,6 +21,18 @@ struct Person: Codable, Identifiable {
     var id: String { url }
 }
 
+struct Planet: Codable {
+    let name: String
+    let climate: String
+    let population: String
+}
+
+struct Film: Codable {
+    let title: String
+    let episodeId: Int
+    let releaseDate: String
+}
+
 struct PeopleSearchResponse: Codable {
     let count: Int
     let next: String?

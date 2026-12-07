@@ -6,46 +6,41 @@
 import SwiftUI
 
 struct PersonView: View {
-    @State private var person: Person?
-    @State private var currentID = 1
-
-    private let service = SWAPIService()
+    @State private var viewModel = PersonViewModel()
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 16) {
-                if let person {
-                    Text(person.name)
-                        .font(.largeTitle)
-                        .bold()
-                    Text("Height: \(person.height) cm")
-                    Text("Mass: \(person.mass) kg")
-                    Text("Hair: \(person.hairColor)")
-                    Text("Born: \(person.birthYear)")
-                } else {
-                    ProgressView("Loading...")
+        switch viewModel.state {
+        case .loading:
+            ProgressView("Loading...")
+        case .loaded(let personDetails):
+            NavigationStack {
+                VStack(spacing: 16) {
+                    Text(personDetails.person.name)
+                            .font(.largeTitle)
+                            .bold()
+                    Text("Height: \(personDetails.person.height) cm")
+                    Text("Mass: \(personDetails.person.mass) kg")
+                    Text("Hair: \(personDetails.person.hairColor)")
+                    Text("Born: \(personDetails.person.birthYear)")
+                    Text("Homeworld: \(personDetails.homeworld.name) (\(personDetails.homeworld.climate))")
+                    Text("First film: \(personDetails.firstFilm.title) (\(personDetails.firstFilm.releaseDate))")
                 }
-
-                Text("Person #\(currentID)")
-                    .foregroundStyle(.secondary)
-
-                Button("Next Person") {
-                    // Part 3: Load the next person here
-                    currentID += 1
-                    person = nil
-                    Task {
-                        person = await service.fetchPerson(id: currentID)
-                    }
-                }
-                .buttonStyle(.borderedProminent)
+                .navigationTitle("Holonet")
             }
-            .padding()
-            .navigationTitle("Holonet")
-            // Part 2: Add .task here
+        case .failed(let error):
+            Text(error)
+                .foregroundStyle(.red)
+        }
+        Text("Person \(viewModel.currentID)")
             .task {
-                person = await service.fetchPerson(id: currentID)
+                await viewModel.loadPerson()
+            }
+        Button("Next Person") {
+            Task {
+                await viewModel.loadNextPerson()
             }
         }
+        .buttonStyle(.borderedProminent)
     }
 }
 

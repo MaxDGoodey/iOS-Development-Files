@@ -17,3 +17,28 @@
     //  Write another function that will identify the greatest common factor (aka the greatest common divisor)
 
 import Foundation
+
+func lcm(_ input1: Int, _ input2: Int) -> Int {
+    var smallest = min(input1, input2)
+    var count = smallest
+    
+    guard input1 > 0 && input2 > 0 else {
+        return 0
+    }
+    
+    
+    while true {
+        if count % input1 == 0 && count % input2 == 0 {
+            return count
+        }
+        
+        count += smallest
+        
+        if count > input1 * input2 {
+            print("an error occured")
+            return 0
+        }
+    }
+}
+
+print(lcm(8, 5))
