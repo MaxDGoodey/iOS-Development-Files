@@ -25,3 +25,34 @@
     //  Output: [1, 4, 4]
 
 import Foundation
+
+func nToTheNth(list: [Int], of n: Int) -> Int? {
+    guard list.allSatisfy({ $0 >= 0 }), n > 0, n < list.count - 1 else { return nil }
+    
+    let chosenNumber = list[n]
+    
+    let result = Int(powl(Double(chosenNumber), Double(n)))
+    
+    return result
+}
+
+func allToTheNth(list: [Int]) -> [Int]? {
+    guard list.allSatisfy({ $0 >= 0 }) else { return nil }
+    
+    var finishedList: [Int] = []
+    
+    for item in list {
+        finishedList.append(Int(powl(Double(item), Double(list.firstIndex(of: item)!))))
+    }
+    
+    return finishedList
+}
+
+var unwrappedList: [Int] {
+    if let unwrappedList = allToTheNth(list: [2, 2, 2, 2, 2, 2]) {
+        return unwrappedList
+    }
+    return []
+}
+
+print(unwrappedList)
