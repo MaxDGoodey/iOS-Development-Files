@@ -15,12 +15,14 @@ final class Entry {
     var body: String
     var createdAt: Date
     var updatedAt: Date
+    var journal: Journal?
 
-    init(title: String = "", body: String = "") {
+    init(title: String = "", body: String = "", journal: Journal?) {
         self.id = UUID()
         self.title = title
         self.body = body
         self.createdAt = Date()
         self.updatedAt = Date()
+        self.journal = journal
     }
 }

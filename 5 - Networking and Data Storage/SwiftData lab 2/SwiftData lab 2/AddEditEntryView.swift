@@ -11,13 +11,15 @@ import SwiftData
 struct AddEditEntryView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
-
+    
+    var journal: Journal
     let entry: Entry?
 
     @State private var title: String
     @State private var bodyText: String
 
-    init(entry: Entry? = nil) {
+    init(journal: Journal, entry: Entry? = nil) {
+        self.journal = journal
         self.entry = entry
         _title = State(initialValue: entry?.title ?? "")
         _bodyText = State(initialValue: entry?.body ?? "")
@@ -53,8 +55,9 @@ struct AddEditEntryView: View {
             entry.title = title
             entry.body = bodyText
             entry.updatedAt = Date()
+            entry.journal!.updatedAt = Date()
         } else {
-            let newEntry = Entry(title: title, body: bodyText)
+            let newEntry = Entry(title: title, body: bodyText, journal: journal)
             modelContext.insert(newEntry)
         }
 

@@ -12,7 +12,7 @@ import SwiftData
 struct SwiftData_lab_2App: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Entry.self,
+            Journal.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -25,7 +25,7 @@ struct SwiftData_lab_2App: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            JournalsView()
         }
         .modelContainer(sharedModelContainer)
     }
