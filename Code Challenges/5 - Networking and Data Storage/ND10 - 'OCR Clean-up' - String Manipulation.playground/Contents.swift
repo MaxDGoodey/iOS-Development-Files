@@ -15,3 +15,19 @@
     //  Output: "Please turn to page 71."
 
 import Foundation
+
+func numberCleanup(_ input: String) -> String {
+    var finishedString: String = ""
+    
+    for character in input {
+        if character.isNumber {
+            continue
+        }
+        
+        finishedString.append(character)
+    }
+    
+    return finishedString
+}
+
+print(numberCleanup("Ala3s, poo4r Yoric888k! I kn3ew h41im, H0or4at1i0o."))
